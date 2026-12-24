@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jujutsu Kaisen — Đại Chiến Tin Học 12 (500 Câu)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       MÀN HÌNH 1: TRANG CHỦ (ảnh 7)
+       ========================================================= -->
+  <section id="home-screen" class="screen active" aria-label="Trang chủ">
+    <img id="home-bg-img" class="home-bg-img" src="" alt="" aria-hidden="true">
+    <div class="home-overlay"></div>
+
+    <div class="home-particles" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <button id="btn-sound-home" type="button" class="sound-toggle" title="Bật/Tắt âm thanh hiệu ứng">
+      🔊 Âm thanh: Bật
+    </button>
+
+    <main class="home-content">
+      <p class="home-badge">TIN HỌC 12 &bull; HỌC KÌ 1 &bull; 2026–2027</p>
+      <h1 class="home-title">JUJUTSU KAISEN</h1>
+      <p class="home-subtitle">Đại Chiến 500 Câu Hỏi Trắc Nghiệm Cùng Gojo Satoru</p>
+
+      <div class="home-features">
+        <span>500 câu xáo ngẫu nhiên</span>
+        <span>4 Nguyền hồn xuất hiện ngẫu nhiên</span>
+        <span>Lưu toàn bộ câu sai để ôn lại</span>
+      </div>
+
+      <button id="btn-start" type="button" class="btn-start">
+        BẮT ĐẦU
+      </button>
+
+      <p class="home-hint">
+        Chọn 1 đáp án (vàng) rồi bấm <strong>Xuất chiêu</strong> để tấn công! &bull; Có thể bấm phím 1–4 &amp; Enter.
+      </p>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       MÀN HÌNH 2: ĐẤU TRƯỜNG & TRẮC NGHIỆM (ảnh 4 & ảnh 3)
+       ========================================================= -->
+  <section id="battle-screen" class="screen" aria-label="Màn hình chiến đấu">
+
+    <!-- KHU VỰC ĐẤU TRƯỜNG 2D PHÍA TRÊN -->
+    <div id="arena" class="arena">
+      <img id="arena-bg-img" class="arena-bg-img" src="" alt="" aria-hidden="true">
+      <div class="arena-vignette"></div>
+
+      <!-- Thanh thông tin trên cùng -->
+      <header class="battle-hud">
+        <div class="hud-left">
+          <span id="hud-progress" class="hud-pill hud-progress">Câu 1 / 500</span>
+          <span id="hud-topic" class="hud-pill hud-topic">Chủ đề 1: AI</span>
+          <span id="hud-type" class="hud-pill hud-type">Lý thuyết</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-pill hud-correct">Đúng: <strong id="hud-correct">0</strong></span>
+          <span class="hud-pill hud-wrong">Sai: <strong id="hud-wrong">0</strong></span>
+          <span class="hud-pill hud-streak">Chuỗi: <strong id="hud-streak">0</strong></span>
+          <button id="btn-sound-battle" type="button" class="sound-toggle sound-mini" title="Bật/Tắt âm thanh">🔊</button>
+        </div>
+      </header>
+
+      <!-- Sân khấu đối đầu: Gojo bên trái — Quỷ bên phải -->
+      <div class="fighters-stage">
+        <!-- Nhân vật chính: Gojo (TRÁI) -->
+        <div id="gojo-wrap" class="fighter fighter-gojo">
+          <div class="aura aura-purple" aria-hidden="true"></div>
+          <div class="sprite-frame">
+            <img id="gojo-img" class="sprite-img" src="" alt="Gojo Satoru">
+            <div id="gojo-fallback" class="sprite-fallback hidden">
+              <div class="fallback-avatar fallback-gojo">GOJO</div>
+              <span class="fallback-file" id="gojo-fallback-text">images/gojo_normal.png</span>
+            </div>
+          </div>
+          <div class="fighter-label label-gojo">Satoru Gojo</div>
+        </div>
+
+        <!-- Hiệu ứng chiêu thức ở giữa -->
+        <div class="fx-layer" aria-hidden="true">
+          <div id="purple-orb" class="purple-orb"></div>
+          <div id="slash-fx" class="slash-fx"></div>
+          <div id="fx-banner" class="fx-banner"></div>
+        </div>
+
+        <!-- Quỷ đối thủ (PHẢI) -->
+        <div id="curse-wrap" class="fighter fighter-curse">
+          <div class="aura aura-curse" aria-hidden="true"></div>
+          <div class="sprite-frame">
+            <img id="curse-img" class="sprite-img" src="" alt="Nguyền hồn">
+            <div id="curse-fallback" class="sprite-fallback hidden">
+              <div class="fallback-avatar fallback-curse">QUỶ</div>
+              <span class="fallback-file" id="curse-fallback-text">images/quy_1.png</span>
+            </div>
+          </div>
+          <div id="curse-name" class="fighter-label label-curse">Nguyền hồn 1</div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ nhỏ sát đường ngăn -->
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- ĐƯỜNG KẺ NGĂN GIỮA SÂN ĐẤU VÀ KHUNG TRẮC NGHIỆM (ảnh 4) -->
+    <div class="arena-divider"></div>
+
+    <!-- KHUNG CÂU HỎI & 4 ĐÁP ÁN PHÍA DƯỚI (ảnh 4) -->
+    <div class="quiz-panel">
+      <div class="quiz-top-row">
+        <span class="jjk-label">JUJUTSU KAISEN</span>
+        <span id="select-hint" class="select-hint">Chọn 1 đáp án để mở khóa Xuất chiêu</span>
+      </div>
+
+      <!-- Hộp câu hỏi viền xanh lá (ảnh 4) -->
+      <div class="question-box">
+        <div id="question-text" class="question-text">Đang tải câu hỏi...</div>
+      </div>
+
+      <!-- 4 phương án trắc nghiệm (ảnh 4) -->
+      <div id="options-grid" class="options-grid" role="radiogroup" aria-label="4 phương án trả lời">
+        <button type="button" class="option-btn" data-index="0" role="radio" aria-checked="false">
+          <span class="option-dot" aria-hidden="true"></span>
+          <span class="option-letter">A</span>
+          <span class="option-text" id="opt-text-0">Đáp án 1</span>
+        </button>
+        <button type="button" class="option-btn" data-index="1" role="radio" aria-checked="false">
+          <span class="option-dot" aria-hidden="true"></span>
+          <span class="option-letter">B</span>
+          <span class="option-text" id="opt-text-1">Đáp án 2</span>
+        </button>
+        <button type="button" class="option-btn" data-index="2" role="radio" aria-checked="false">
+          <span class="option-dot" aria-hidden="true"></span>
+          <span class="option-letter">C</span>
+          <span class="option-text" id="opt-text-2">Đáp án 3</span>
+        </button>
+        <button type="button" class="option-btn" data-index="3" role="radio" aria-checked="false">
+          <span class="option-dot" aria-hidden="true"></span>
+          <span class="option-letter">D</span>
+          <span class="option-text" id="opt-text-3">Đáp án 4</span>
+        </button>
+      </div>
+
+      <!-- Hàng nút điều khiển bên dưới (ảnh 4) -->
+      <div class="actions-row">
+        <button id="btn-finish" type="button" class="btn-finish">
+          Hoàn thành chuyến đi
+        </button>
+        <button id="btn-cast" type="button" class="btn-cast" disabled>
+          Xuất chiêu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MÀN HÌNH 3: TỔNG KẾT & XEM LẠI CÂU SAI (ảnh 1)
+       ========================================================= -->
+  <section id="result-screen" class="screen" aria-label="Trang kết quả tổng hợp">
+    <div class="result-sheet">
+      <!-- Dòng điểm số góc trên trái (ảnh 1) -->
+      <header class="result-header">
+        <div class="score-block">
+          <span id="res-correct" class="score-correct">0</span>
+          <span class="score-slash">/</span>
+          <span id="res-total" class="score-total">0</span>
+          <span class="score-caption">câu đúng / tổng số câu đã làm</span>
+        </div>
+        <div id="res-meta" class="result-meta">
+          Tỉ lệ đúng: 0% &bull; Tiến độ: 0 / 500 câu
+        </div>
+      </header>
+
+      <!-- Tiêu đề đỏ (ảnh 1) -->
+      <h2 id="wrong-heading" class="wrong-heading">Số câu sai cần xem lại (0)</h2>
+
+      <!-- Khung cuộn danh sách câu sai (tích sẵn đáp án đúng) -->
+      <div id="wrong-list" class="wrong-list"></div>
+
+      <!-- Thanh nút phía dưới — Chơi lại góc dưới phải (ảnh 1) -->
+      <footer class="result-footer">
+        <button id="btn-home" type="button" class="btn-home-back">Về trang chủ</button>
+<button id="btn-continue" class="btn-summary-continue" type="button">Làm tiếp</button>
+<button id="btn-retry-wrong" class="btn-summary-retry" type="button">Làm lại các câu sai</button>
+        <button id="btn-retry" type="button" class="btn-retry">Chơi lại</button>
+      </footer>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

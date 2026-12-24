@@ -1,0 +1,1144 @@
+/* =========================================================
+   JUJUTSU KAISEN — ÔN TẬP TIN HỌC 12 (500 CÂU)
+   Thiết kế bám sát bố cục ảnh 1 (kết quả), ảnh 3 (Gojo tím),
+   ảnh 4 (sân đấu + khung trắc nghiệm), màn hình trang chủ.
+   ========================================================= */
+
+:root {
+  --bg-dark: #070913;
+  --bg-panel: #0f172a;
+  --purple-main: #9333ea;
+  --purple-bright: #c084fc;
+  --purple-glow: rgba(168, 85, 247, 0.72);
+  --cyan-gojo: #38bdf8;
+  --green-box: #16a34a;
+  --green-bright: #22c55e;
+  --yellow-pick: #facc15;
+  --yellow-border: #ca8a04;
+  --red-accent: #dc2626;
+  --ink-dark: #0f172a;
+  --text-light: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   1. TRANG CHỦ (#home-screen)
+   ========================================================= */
+#home-screen {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.24), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.34), transparent 48%),
+    linear-gradient(145deg, #05070e 0%, #11132a 55%, #190d2e 100%);
+}
+
+.home-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  z-index: 0;
+}
+
+.home-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(5, 7, 15, 0.38) 0%, rgba(5, 7, 15, 0.82) 100%);
+  z-index: 1;
+}
+
+.home-particles .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  z-index: 1;
+  pointer-events: none;
+  animation: floatOrb 7s ease-in-out infinite;
+}
+.orb-1 { width: 220px; height: 220px; top: 8%; left: 6%; background: rgba(56, 189, 248, 0.22); }
+.orb-2 { width: 260px; height: 260px; bottom: 10%; right: 6%; background: rgba(168, 85, 247, 0.28); animation-delay: -3s; }
+.orb-3 { width: 150px; height: 150px; top: 55%; left: 48%; background: rgba(236, 72, 153, 0.14); animation-delay: -5s; }
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.08); }
+}
+
+.sound-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.15s;
+}
+.sound-toggle:hover {
+  background: rgba(147, 51, 234, 0.5);
+  transform: translateY(-1px);
+}
+.sound-mini {
+  position: static;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  background: rgba(7, 10, 24, 0.72);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(147, 51, 234, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.home-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.home-title {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+  background: linear-gradient(90deg, #e0f2fe 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.48));
+}
+
+.home-subtitle {
+  margin-top: 12px;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.home-features {
+  margin: 22px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.home-features span {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.btn-start {
+  padding: 16px 56px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7e22ce 0%, #a855f7 55%, #ec4899 100%);
+  border: 2px solid #e9d5ff;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.65);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.btn-start:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 40px rgba(192, 132, 252, 0.9);
+}
+.btn-start:active {
+  transform: scale(0.98);
+}
+
+.home-hint {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+.home-hint strong {
+  color: #facc15;
+}
+
+/* =========================================================
+   2. ĐẤU TRƯỜNG & KHUNG TRẮC NGHIỆM (#battle-screen)
+   ========================================================= */
+#battle-screen {
+  height: 100vh;
+  max-height: 100vh;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* ---- Nửa trên: Đấu trường 2D ---- */
+.arena {
+  position: relative;
+  flex: 0 0 44%;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 55%, rgba(56, 189, 248, 0.22), transparent 44%),
+    radial-gradient(circle at 78% 55%, rgba(220, 38, 38, 0.22), transparent 44%),
+    linear-gradient(180deg, #0b1024 0%, #151933 65%, #1e132d 100%);
+  transition: filter 0.2s ease, background 0.3s ease;
+}
+
+.arena-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  z-index: 0;
+}
+
+.arena-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.12) 45%, rgba(2, 6, 23, 0.65) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.arena.flash-purple {
+  box-shadow: inset 0 0 110px rgba(168, 85, 247, 0.85);
+}
+
+.arena.flash-slash {
+  animation: arenaShake 0.45s ease;
+  box-shadow: inset 0 0 120px rgba(220, 38, 38, 0.82);
+}
+
+@keyframes arenaShake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-10px, 4px); }
+  30% { transform: translate(9px, -5px); }
+  45% { transform: translate(-7px, -2px); }
+  60% { transform: translate(7px, 4px); }
+  80% { transform: translate(-4px, 1px); }
+}
+
+/* HUD trên cùng sân đấu */
+.battle-hud {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 6px;
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.hud-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+}
+.hud-progress { border-color: rgba(192, 132, 252, 0.6); color: #f3e8ff; }
+.hud-topic { border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+.hud-type { border-color: rgba(250, 204, 21, 0.45); color: #fef08a; }
+.hud-correct { color: #86efac; border-color: rgba(34, 197, 94, 0.5); }
+.hud-wrong { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+.hud-streak { color: #fde047; border-color: rgba(250, 204, 21, 0.5); }
+
+/* Sân khấu hai nhân vật đối đầu */
+.fighters-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px clamp(16px, 6vw, 76px) 10px;
+  min-height: 170px;
+}
+
+.fighter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(140px, 24vw, 245px);
+  max-height: 100%;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.sprite-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(145px, 26vh, 235px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 14px;
+  z-index: 2;
+}
+
+.sprite-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  transition: transform 0.3s ease, filter 0.25s ease;
+}
+
+.sprite-fallback {
+  width: 88%;
+  height: 92%;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  text-align: center;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.72);
+}
+.fallback-avatar {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.fallback-gojo {
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #0284c7, #6d28d9);
+}
+.fallback-curse {
+  color: #fee2e2;
+  background: linear-gradient(135deg, #7f1d1d, #312e81);
+}
+.fallback-file {
+  font-size: 11px;
+  color: #cbd5e1;
+  word-break: break-all;
+}
+
+.fighter-label {
+  margin-top: 4px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  z-index: 3;
+}
+.label-gojo {
+  background: rgba(14, 116, 144, 0.85);
+  color: #f0f9ff;
+  border: 1px solid #38bdf8;
+}
+.label-curse {
+  background: rgba(127, 29, 29, 0.88);
+  color: #fef2f2;
+  border: 1px solid #f87171;
+}
+
+/* Hào quang Gojo tím (ĐÚNG - ảnh 3) */
+.aura {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+.aura-purple {
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.92) 0%, rgba(126, 34, 206, 0.52) 48%, transparent 74%);
+  filter: blur(16px);
+}
+.aura-curse {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.5) 0%, transparent 70%);
+  filter: blur(16px);
+}
+
+#gojo-wrap.state-purple .aura-purple {
+  opacity: 1;
+  transform: scale(1.22);
+  animation: pulsePurple 0.45s ease infinite alternate;
+}
+#gojo-wrap.state-purple .sprite-img {
+  filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.98)) saturate(1.25) brightness(1.08);
+  transform: scale(1.06);
+}
+@keyframes pulsePurple {
+  from { transform: scale(1.1); }
+  to { transform: scale(1.3); }
+}
+
+/* Trạng thái Gojo đứt nửa người (SAI) */
+#gojo-wrap.state-dead .sprite-img {
+  filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.85)) contrast(1.08);
+  animation: gojoHit 0.45s ease;
+}
+@keyframes gojoHit {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-16px) rotate(-5deg); }
+  65% { transform: translateX(6px) rotate(2deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* Phản ứng của Quỷ */
+#curse-wrap.curse-hit .sprite-img {
+  animation: curseBlast 0.55s ease forwards;
+}
+@keyframes curseBlast {
+  0% { transform: translateX(0) scale(1); filter: brightness(1); }
+  30% { transform: translateX(18px) scale(0.95); filter: brightness(2) hue-rotate(250deg); }
+  100% { transform: translateX(36px) scale(0.86) rotate(8deg); opacity: 0.35; }
+}
+
+#curse-wrap.curse-attack {
+  transform: translateX(-34px) scale(1.08);
+}
+#curse-wrap.curse-attack .aura-curse {
+  opacity: 1;
+}
+
+/* Quả cầu Hollow Purple bay từ Gojo sang Quỷ */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.purple-orb {
+  position: absolute;
+  left: 22%;
+  top: 46%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 28%, #a855f7 60%, #581c87 100%);
+  box-shadow: 0 0 38px 18px rgba(168, 85, 247, 0.85), 0 0 80px 30px rgba(192, 132, 252, 0.5);
+}
+.purple-orb.fire {
+  animation: firePurple 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes firePurple {
+  0%   { opacity: 0; left: 22%; transform: translate(-50%, -50%) scale(0.25); }
+  25%  { opacity: 1; left: 28%; transform: translate(-50%, -50%) scale(1.05); }
+  78%  { opacity: 1; left: 78%; transform: translate(-50%, -50%) scale(1.38); }
+  100% { opacity: 0; left: 86%; transform: translate(-50%, -50%) scale(1.9); }
+}
+
+/* Vết chém đỏ khi SAI */
+.slash-fx {
+  position: absolute;
+  left: 16%;
+  top: 45%;
+  width: 240px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #ef4444 30%, #ffffff 50%, #ef4444 70%, transparent 100%);
+  box-shadow: 0 0 26px 8px rgba(239, 68, 68, 0.88);
+  opacity: 0;
+  transform: translate(-20%, -50%) rotate(-18deg) scaleX(0.1);
+}
+.slash-fx.slice {
+  animation: slashAnim 0.5s ease-out forwards;
+}
+@keyframes slashAnim {
+  0%   { opacity: 0; transform: translate(-20%, -50%) rotate(-18deg) scaleX(0.1); }
+  30%  { opacity: 1; transform: translate(-20%, -50%) rotate(-18deg) scaleX(1.35); }
+  100% { opacity: 0; transform: translate(-20%, -50%) rotate(-18deg) scaleX(1.5); }
+}
+
+.fx-banner {
+  padding: 8px 20px;
+  border-radius: 12px;
+  font-size: clamp(1rem, 2.3vw, 1.4rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.fx-banner.show-purple {
+  opacity: 1;
+  transform: scale(1);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.92), rgba(168, 85, 247, 0.92));
+  border: 2px solid #f3e8ff;
+  box-shadow: 0 0 26px rgba(168, 85, 247, 0.85);
+}
+.fx-banner.show-wrong {
+  opacity: 1;
+  transform: scale(1);
+  color: #ffffff;
+  background: rgba(185, 28, 28, 0.92);
+  border: 2px solid #fecaca;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
+}
+
+/* Thanh tiến độ sát đường chia */
+.progress-track {
+  position: relative;
+  z-index: 5;
+  height: 5px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  transition: width 0.35s ease;
+}
+
+/* Đường kẻ đen phân chia (ảnh 4) */
+.arena-divider {
+  height: 4px;
+  background: linear-gradient(90deg, #0f172a, #7e22ce, #0f172a);
+  flex-shrink: 0;
+}
+
+/* ---- Nửa dưới: Khung trắc nghiệm (ảnh 4) ---- */
+.quiz-panel {
+  flex: 1 1 56%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px clamp(14px, 3vw, 34px) 16px;
+  background-color: #f8fafc;
+  overflow-y: auto;
+}
+
+.quiz-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jjk-label {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--red-accent);
+  text-transform: uppercase;
+}
+
+.select-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.2s ease;
+}
+.select-hint.warn {
+  color: #b91c1c;
+  animation: hintShake 0.35s ease;
+}
+@keyframes hintShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Hộp câu hỏi viền xanh lá (ảnh 4) */
+.question-box {
+  background-color: #ffffff;
+  border: 3px solid var(--green-box);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.12);
+  max-height: 145px;
+  overflow-y: auto;
+}
+
+.question-text {
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  font-weight: 700;
+  line-height: 1.48;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 4 phương án trả lời (ảnh 4: chấm tròn đen -> tích vàng!) */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #0f172a;
+  font-family: inherit;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: #eab308;
+  background-color: #fefce8;
+  transform: translateY(-1px);
+}
+.option-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Chấm tròn đen mô phỏng ảnh 4 */
+.option-dot {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #0f172a;
+  border: 3px solid #334155;
+  transition: all 0.18s ease;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 900;
+  color: #1e293b;
+}
+
+.option-text {
+  font-size: clamp(13.5px, 1.15vw, 15px);
+  line-height: 1.4;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* KHI TÍCH -> HIỆN MÀU VÀNG! */
+.option-btn.selected {
+  background-color: var(--yellow-pick);
+  border-color: var(--yellow-border);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.42);
+}
+.option-btn.selected .option-dot {
+  background-color: #fef08a;
+  border: 6px solid #854d0e;
+}
+.option-btn.selected .option-letter,
+.option-btn.selected .option-text {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Phản hồi 1 giây sau khi bấm Xuất chiêu */
+.option-btn.reveal-correct {
+  background-color: #dcfce7 !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+}
+.option-btn.reveal-correct .option-dot {
+  background-color: #16a34a !important;
+  border-color: #14532d !important;
+}
+.option-btn.reveal-wrong {
+  background-color: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+.option-btn.reveal-wrong .option-dot {
+  background-color: #dc2626 !important;
+  border-color: #7f1d1d !important;
+}
+
+/* Hàng nút dưới cùng (ảnh 4) */
+.actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+/* Trái: Hoàn thành chuyến đi (viền tím, chữ xanh lá — ảnh 4) */
+.btn-finish {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #15803d;
+  background-color: #ffffff;
+  border: 3px solid var(--purple-main);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.12s;
+}
+.btn-finish:hover {
+  background-color: #f0fdf4;
+  transform: translateY(-1px);
+}
+
+/* Phải: Xuất chiêu (viền tím, chữ tím — ảnh 4) */
+.btn-cast {
+  padding: 12px 34px;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border: 3px solid #6b21a8;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.38);
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+.btn-cast:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.58);
+}
+.btn-cast:disabled {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   3. MÀN HÌNH KẾT QUẢ (#result-screen — bám sát ảnh 1)
+   ========================================================= */
+#result-screen {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(145deg, #0b1024 0%, #1d1136 100%);
+}
+
+.result-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 100%);
+  height: calc(100vh - 32px);
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 5px solid #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+.result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 24px 12px;
+  border-bottom: 2px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.score-block {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.score-correct {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 900;
+  color: #16a34a;
+}
+.score-slash {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+.score-total {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 900;
+  color: #0f172a;
+}
+.score-caption {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.result-meta {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+/* Chữ đỏ: số câu sai cần xem lại (ảnh 1) */
+.wrong-heading {
+  padding: 12px 24px 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #dc2626;
+}
+
+/* Khu vực cuộn xem lại các câu sai */
+.wrong-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wrong-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 2px dashed #22c55e;
+  color: #166534;
+}
+.wrong-empty h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.wrong-card {
+  border: 2px solid #cbd5e1;
+  border-left: 6px solid #dc2626;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background-color: #f8fafc;
+}
+
+.wrong-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wc-badge-num {
+  color: #991b1b;
+  background: #fee2e2;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.wc-badge-topic {
+  color: #1e3a8a;
+  background: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.wrong-card-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.review-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #1e293b;
+}
+
+.review-opt input[type="radio"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #16a34a;
+  pointer-events: none;
+}
+
+/* Đáp án đúng được tích sẵn màu xanh lá */
+.review-opt.is-correct {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+/* Đáp án người chơi chọn sai */
+.review-opt.is-user-wrong {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+.review-opt.is-user-wrong input[type="radio"] {
+  accent-color: #dc2626;
+}
+
+.review-opt-text {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.review-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.tag-correct { background: #16a34a; color: #ffffff; }
+.tag-wrong { background: #dc2626; color: #ffffff; }
+
+.wrong-exp {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: #eef2ff;
+  border-left: 3px solid #6366f1;
+  font-size: 13px;
+  color: #1e293b;
+  line-height: 1.42;
+}
+
+/* Footer kết quả — nút Chơi lại viền tím góc dưới phải (ảnh 1) */
+.result-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-top: 2px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.btn-home-back {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-home-back:hover {
+  background: #e2e8f0;
+}
+
+.btn-retry {
+  padding: 11px 36px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #9333ea;
+  background-color: #ffffff;
+  border: 4px solid #9333ea;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.12s;
+}
+.btn-retry:hover {
+  background-color: #9333ea;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   4. RESPONSIVE (iPad / iPhone / màn hình nhỏ)
+   ========================================================= */
+@media (max-width: 780px) {
+  #battle-screen {
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+  }
+  .arena {
+    flex: 0 0 auto;
+    min-height: 220px;
+  }
+  .options-grid,
+  .review-opts {
+    grid-template-columns: 1fr;
+  }
+  .question-box {
+    max-height: none;
+  }
+  .actions-row {
+    flex-wrap: wrap;
+  }
+  .btn-finish, .btn-cast {
+    flex: 1 1 46%;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    text-align: center;
+  }
+  .result-sheet {
+    height: calc(100vh - 20px);
+  }
+  .score-caption {
+    display: none;
+  }
+}
+/* Căn hàng đều 4 nút ở đáy trang tổng kết */
+.summary-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Nút Làm tiếp (xanh lá đồng bộ với số câu đúng) */
+.btn-summary-continue {
+  padding: 10px 18px;
+  border: 2px solid #059669;
+  border-radius: 10px;
+  background-color: #ecfdf5;
+  color: #047857;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-summary-continue:hover:not(:disabled) {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.btn-summary-continue:disabled {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* Nút Làm lại các câu sai (đỏ/cam đồng bộ với phần câu sai) */
+.btn-summary-retry {
+  padding: 10px 18px;
+  border: 2px solid #dc2626;
+  border-radius: 10px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-summary-retry:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
